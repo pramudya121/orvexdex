@@ -14,7 +14,6 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AdminAggregatorRouteImport } from './routes/admin-aggregator'
 import { Route as AdminCasinoRouteImport } from './routes/admin-casino'
 import { Route as AdminFarmRouteImport } from './routes/admin-farm'
-import { Route as AiRouteImport } from './routes/ai'
 import { Route as AnalyticsRouteImport } from './routes/analytics'
 import { Route as BrandRouteImport } from './routes/brand'
 import { Route as DocsRouteImport } from './routes/docs'
@@ -52,11 +51,6 @@ const AdminCasinoRoute = AdminCasinoRouteImport.update({
 const AdminFarmRoute = AdminFarmRouteImport.update({
   id: '/admin-farm',
   path: '/admin-farm',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AiRoute = AiRouteImport.update({
-  id: '/ai',
-  path: '/ai',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AnalyticsRoute = AnalyticsRouteImport.update({
@@ -131,7 +125,6 @@ export interface FileRoutesByFullPath {
   '/admin-aggregator': typeof AdminAggregatorRoute
   '/admin-casino': typeof AdminCasinoRoute
   '/admin-farm': typeof AdminFarmRoute
-  '/ai': typeof AiRoute
   '/analytics': typeof AnalyticsRoute
   '/brand': typeof BrandRoute
   '/docs': typeof DocsRoute
@@ -152,7 +145,6 @@ export interface FileRoutesByTo {
   '/admin-aggregator': typeof AdminAggregatorRoute
   '/admin-casino': typeof AdminCasinoRoute
   '/admin-farm': typeof AdminFarmRoute
-  '/ai': typeof AiRoute
   '/analytics': typeof AnalyticsRoute
   '/brand': typeof BrandRoute
   '/docs': typeof DocsRoute
@@ -174,7 +166,6 @@ export interface FileRoutesById {
   '/admin-aggregator': typeof AdminAggregatorRoute
   '/admin-casino': typeof AdminCasinoRoute
   '/admin-farm': typeof AdminFarmRoute
-  '/ai': typeof AiRoute
   '/analytics': typeof AnalyticsRoute
   '/brand': typeof BrandRoute
   '/docs': typeof DocsRoute
@@ -197,7 +188,6 @@ export interface FileRouteTypes {
     | '/admin-aggregator'
     | '/admin-casino'
     | '/admin-farm'
-    | '/ai'
     | '/analytics'
     | '/brand'
     | '/docs'
@@ -218,7 +208,6 @@ export interface FileRouteTypes {
     | '/admin-aggregator'
     | '/admin-casino'
     | '/admin-farm'
-    | '/ai'
     | '/analytics'
     | '/brand'
     | '/docs'
@@ -239,7 +228,6 @@ export interface FileRouteTypes {
     | '/admin-aggregator'
     | '/admin-casino'
     | '/admin-farm'
-    | '/ai'
     | '/analytics'
     | '/brand'
     | '/docs'
@@ -261,7 +249,6 @@ export interface RootRouteChildren {
   AdminAggregatorRoute: typeof AdminAggregatorRoute
   AdminCasinoRoute: typeof AdminCasinoRoute
   AdminFarmRoute: typeof AdminFarmRoute
-  AiRoute: typeof AiRoute
   AnalyticsRoute: typeof AnalyticsRoute
   BrandRoute: typeof BrandRoute
   DocsRoute: typeof DocsRoute
@@ -312,13 +299,6 @@ declare module '@tanstack/react-router' {
       path: '/admin-farm'
       fullPath: '/admin-farm'
       preLoaderRoute: typeof AdminFarmRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ai': {
-      id: '/ai'
-      path: '/ai'
-      fullPath: '/ai'
-      preLoaderRoute: typeof AiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/analytics': {
@@ -421,7 +401,6 @@ const rootRouteChildren: RootRouteChildren = {
   AdminAggregatorRoute: AdminAggregatorRoute,
   AdminCasinoRoute: AdminCasinoRoute,
   AdminFarmRoute: AdminFarmRoute,
-  AiRoute: AiRoute,
   AnalyticsRoute: AnalyticsRoute,
   BrandRoute: BrandRoute,
   DocsRoute: DocsRoute,
